@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_CONTACTS 100
+#define MAX_NAME_LENGTH 50
+#define MAX_PHONE_LENGTH 20
+
+typedef struct {
+    char name[MAX_NAME_LENGTH];
+    char phone[MAX_PHONE_LENGTH];
+} Contact;
+
+Contact contacts[MAX_CONTACTS];
+int numContacts = 0;
+
+void addContact() {
+    if (numContacts < MAX_CONTACTS) {
+        printf("Enter name: ");
+        fgets(contacts[numContacts].name, MAX_NAME_LENGTH, stdin);
+        contacts[numContacts].name[strcspn(contacts[numContacts].name, "\n")] = 0;
+
+        printf("Enter phone number: ");
+        fgets(contacts[numContacts].phone, MAX_PHONE_LENGTH, stdin);
+        contacts[numContacts].phone[strcspn(contacts[numContacts].phone, "\n")] = 0;
+        numContacts++;
+        printf("Contact added!\n");
+    }
+}
+
+void listContacts() {
+    for (int i = 0; i < numContacts; i++) {
+        printf("%s - %s\n", contacts[i].name, contacts[i].phone);
+    }
+}
+
+int main() {
+    int choice;
+    while (1) {
+        printf("\n1. Add, 2. List, 3. Exit: ");
+        scanf("%d", &choice);
+        while (getchar() != '\n'); // Clear buffer
+        if (choice == 1) addContact();
+        else if (choice == 2) listContacts();
+        else break;
+    }
+    return 0;
+}
